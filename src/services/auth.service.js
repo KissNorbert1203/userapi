@@ -17,7 +17,7 @@ module.exports = {
         if (!email || !password) throw new AppError('Email és jelszó kötelező!', 400);
         const user = await userRepository.findByEmailWithPassword(email)
         if(!user || !await bcrypt.compare(password, user.password)) throw new AppError('Hibás email vagy jelszó!', 400);
-        const {password: _, ...safeUser} = user.toJSON
+        const {password: _, ...safeUser} = user.toJSON();
         return{user: safeUser, token: signToken(user)}
     },
 

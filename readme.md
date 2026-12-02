@@ -13,4 +13,8 @@
 
 7. réteg: routes, app.js, server.js
 
-8. réteg: auth, autor
+8. réteg: hibakezelő mw
+
+9. réteg: authenticate, authorotize   mw, auth.service, auth.controller,   + routes (auth, user)
+
+10. réteg: TESZT - postman
