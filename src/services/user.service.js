@@ -26,6 +26,7 @@ module.exports = {
     },
 
     async update(id, data, currentUser){
+        console.log(currentUser)
         const isAdmin = currentUser.role === 'admin';
         if(!isAdmin && currentUser.id !== Number(id)) throw new AppError('Nincs jogosultságod!', 403);
 
