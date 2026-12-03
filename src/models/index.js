@@ -1,7 +1,13 @@
 const sequelize = require('../db/sequelize')
 const User = require('./user.model')
+const Role = require('./role.models')
+const UserRole = require('./userRole.model')
 
 
-// kesobbiekben vagy mas projektekben mas tablakapcsolatok
+// N:M kapcsolat --   // törlésnél vagy updatenel a belongsToMany -> CASCADE
+User.belongsToMany(Role, {through: UserRole, foreignKey: 'userId', otherKey: 'roleId', as: 'roles'})
+Role.belongsToMany(User, {through: UserRole, foreignKey: 'roleId', otherKey: 'userId', as: 'users'})
 
-module.exports = {sequelize, User}
+
+
+module.exports = {sequelize, User, Role, UserRole}
