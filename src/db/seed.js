@@ -26,13 +26,13 @@ const users = [
         }
         //User
         for(const u of users){
-            const [user] = User.findOrCreate({
+            const [user] = await User.findOrCreate({
                 where: {email: u.email},
                 defaults: {name: u.name, email: u.email, password: await bcrypt.hashSync(u.password, 10)}
             });
-            const roles = await Role.findAll({where: {name: u.roles}});
+            const roles = await Role.findAll({where: {name: u.role}});
             await user.setRoles(roles)
-            console.log(`${u.email} : ${u.roles.join(', ')}`)
+            console.log(`${u.email} : ${u.role.join(', ')}`)
             
         }
     } catch (error) {
